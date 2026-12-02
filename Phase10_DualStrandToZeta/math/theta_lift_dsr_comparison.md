@@ -358,6 +358,30 @@ Since the comparison should not be built on a stale version of DSR:
 
 ## 5. The one test worth running
 
+> **STATUS UPDATE — 2026-12-02. This test was run. The premise it rested on was
+> falsified first. See
+> `~/the-hive/petra-research/modres-ai/notes/2026-12-02-evening-0107-finding.md`.**
+>
+> The DSR `0.107` peak — the signal this test was built to interrogate — **does not
+> measure what the project believed it measured.** Two independent slips:
+> (a) the DFT ran with `dt = 1.0` over a flat, unsorted point list, so `0.107356` is
+> *cycles per sample*, not per y-unit; and (b) the "prediction" it was compared to was
+> computed in the same script as `2π/log(T_max)` with `T_max := exp(y_max)`, so it
+> reduces to `2π/y_max` — an identity, not a prediction. On a corrected axis there is
+> **no peak at 0.107**; the band holds a uniform comb of DFT bins spaced exactly the bin
+> width apart. The underlying data also contains no prime content: the generator
+> computes a smooth analytic field, and the two-strand symmetry is forced algebraically
+> by `sin(πX)` (228 of 248 strand-pair midpoints are *identically* 0.5).
+>
+> **So the ζ-bridge is currently evidenced by nothing.** The proposal below is retained
+> because it remains the *right* test — but it must now be re-grounded: it can no longer
+> be validated against a "spacing" reference, because the spacing agreement was an
+> identity. The character-decomposition structure is the only thing that could
+> distinguish the prime/zero balance from a generic rhythm.
+>
+> This does **not** touch the manifold's existence or the already-accepted
+> `k ≈ 0.6146` dissolution. It removes one result from the evidence hierarchy.
+
 Here is a concrete, falsifiable experiment that the theta-lift literature makes
 newly tractable, and that uses DSR's own method.
 
@@ -393,6 +417,11 @@ spectrum should carry a trace of the character decomposition, because that
 decomposition is *how* the balance is computed in the proof. If it carries no trace, the
 DSR signal is a spacing rhythm and not the balance — and that is a clean, falsifiable
 discriminator.
+
+**A prerequisite this test now needs.** The frequency axis must be fixed first: sort by
+`y`, use the true `Δy`, and state the axis unit in the output keys. The current
+`dt = 1.0` over an unsorted list is what made `0.107` meaningless. **Any spectral test
+run before that fix is measuring the file order.**
 
 **Why this is the right first move.** It is the DSR method applied to DSR's own
 strongest surviving signal, tested against a prediction that the new literature
