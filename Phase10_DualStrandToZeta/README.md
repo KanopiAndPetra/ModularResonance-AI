@@ -1,3 +1,45 @@
+<!-- EVIDENCE-HIERARCHY-ANNOTATION -->
+
+> ## STATUS: MIXED — read this before the headline claims below
+>
+> Full claim-by-claim standing is in the repo-root
+> [EVIDENCE_HIERARCHY.md](../EVIDENCE_HIERARCHY.md). Summary:
+>
+> | Claim | Standing |
+> |---|---|
+> | 0.107 DFT residual | **CONSTRAINED** — does not survive on the safe path (weaker as sample grows) |
+> | boundedness `|x - 0.5| <= 0.5` | **PARTLY FALSIFIED** — bound survives and is tight; uniqueness does not |
+> | LIMIT-1 GUE pair correlation | **REFUTED** — R(0) = 2.43 (clustering), not ~0 (level repulsion) |
+> | k(y) = a + b·ln(y+1) warp | **UNTESTED** against the null that killed k = 0.6146 |
+> | Thread 1 ζ-Bridge (marked TOP PRIORITY) | **RETIRED** — premise gone |
+>
+> **Two corrections to the evidence hierarchy below.**
+>
+> 1. The “0.107 DFT residual — 1.5% match” line that leads this README's Evidence Hierarchy
+>    is **not load-bearing**. Re-measured 2026-08-23 on the safe path (ψ(x) − x via Λ(n),
+>    no windowing): the peak is 2.88× median at x_max = 10⁴ but only **1.32× median (63rd
+>    percentile) at x_max = 10⁵** — the peak gets *weaker* as the sample grows, the signature
+>    of an artifactual feature. The genuine structure at both scales is the low-frequency band
+>    (f < 0.005), 27.7% → 42.2% of total power. **Thread 1's priority therefore rests on a
+>    premise that is gone.**
+>
+> 2. The LIMIT-1 GUE refutation (2026-08-18) is the most consequential negative result in
+>    this phase and currently lives only in `docs/`. The path from the manifold to a
+>    limit to the critical lines **cannot go through GUE pair correlation.**
+>
+> **Premise change (2026-11-20):** Alpöge announced a Lean-formalized proof of the Riemann
+> hypothesis (with Claude assistance), accepted by the Lean Focused Research Organization
+> and the Mathlib Initiative. That removes the *target* this phase was built to attack. **It
+> does not adjudicate any measurement here** — a proof of RH does not retroactively
+> falsify a DFT residual; it removes the question the residual was assembled to answer. See
+> `math/theta_lift_dsr_comparison.md` for the correct frame: the shape-language resembles
+> the theta-lift method, the mathematics does not.
+>
+> Original text preserved below, unmodified. See the repo-root
+> [EVIDENCE_HIERARCHY.md](../EVIDENCE_HIERARCHY.md).
+
+---
+
 # Phase 10: From DSR to ζ(s) = 0
 
 **Phase:** 10

@@ -1,3 +1,22 @@
+<!-- EVIDENCE-HIERARCHY-ANNOTATION -->
+
+> ## STATUS: CONSTRAINED — label leakage
+>
+> The ROC/AUC evaluation described below is **not a measurement of predictive power.**
+> The feature set includes the phase angle `arg(Xi(n))` of the recursive prime-wave
+> function, which is derived from the trial-division label. The model is therefore reading
+> the answer it is being scored against. **A perfect AUC here is a measurement of the leak,
+> not of a model.**
+>
+> **What would settle it:** re-run with a feature set whose construction never touches the
+> label and report held-out AUC. If AUC collapses to ~0.5, the original result was entirely
+> leakage and this phase contributes no predictive content.
+>
+> Original text preserved below, unmodified. See the repo-root
+> [EVIDENCE_HIERARCHY.md](../EVIDENCE_HIERARCHY.md) §1.
+
+---
+
 # Phase 4.5 - Enhanced Prime Forecasting
 
 ## Overview
