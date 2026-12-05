@@ -1,0 +1,39 @@
+Phase 5.0 three-arm comparison — numerical summary
+============================================================
+
+Data: n in [2, 999], 168 primes, 830 composites
+Feature matrix: 4 upstream features (amplitude, derivative, moving_avg, phase_angle)
+
+Arm A — Phase 5.0 verbatim (the README's script)
+------------------------------------------------------------
+  acc range: [1.000000, 1.000000]
+  spread (max - min): 0.000000
+  iter-0 acc: 1.000000
+  iter-9 acc: 1.000000
+  Δ (iter-9 - iter-0): +0.000000
+
+Arm B — 5-line history fix, RF still deterministic
+------------------------------------------------------------
+  acc range: [1.000000, 1.000000]
+  spread (max - min): 0.000000
+  iter-0 acc: 1.000000
+  iter-9 acc: 1.000000
+  Δ (iter-9 - iter-0): +0.000000
+
+Arm C — proper experiment (held-out test + bootstrap noise + varying random_state)
+------------------------------------------------------------
+  train_acc iter-0: 1.000000, iter-9: 1.000000, Δ: +0.000000
+  test_acc  iter-0: 0.940000, iter-9: 0.925000, Δ: -0.015000
+  train_acc range: [1.000000, 1.000000]
+  test_acc  range: [0.925000, 0.940000]
+
+Verdict
+------------------------------------------------------------
+  Arm A: FLAT LINE — the README's claim of 'sustained increase' is unsupported.
+         The bug is that data[:, :3] + preds locks the input shape to (N, 4)
+         with the first 3 columns identical from iter 2 onward. Combined with
+         random_state=42, iters 2-10 are 9 redundant recomputations.
+  Arm B: STILL FLAT — the 5-line fix alone is insufficient because the RF is
+         deterministic (random_state=42). Iters 2-10 are still redundant.
+  Arm C: HYPOTHESIS FAILS — test_acc degraded from 0.9400 to 0.9250
+          (Δ = -0.0150). Recursive feedback hurts generalization.
