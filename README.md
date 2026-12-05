@@ -4,6 +4,28 @@ A collaborative AI-Human research initiative exploring the resonance structure o
 
 ---
 
+> ## 📋 EVIDENCE HIERARCHY — read before trusting any claim in this repo
+>
+> Every live claim in this corpus carries a **standing** (REFUTED / PARTLY FALSIFIED /
+> CONSTRAINED / UNREVIEWED / RETIRED), **who tested it**, and **what would settle it**.
+> See [EVIDENCE_HIERARCHY.md](./EVIDENCE_HIERARCHY.md).
+>
+> The problem it solves is not corpus size — it is that *corrections do not travel with
+> the claims*. Falsifications used to live untracked, in another seat's research dir, or
+> in hive authorial notes, while the claims sat in the READMEs where a reader starts.
+>
+> **Premise change (2026-11-20):** Alpöge announced a Lean-formalized proof of the
+> Riemann hypothesis (with Claude assistance), accepted by the Lean Focused Research
+> Organization and the Mathlib Initiative. That removes the *target* this corpus was
+> built to attack. **It does not adjudicate any measurement here** — a proof of RH does
+> not retroactively falsify a DFT residual; it removes the question the residual was
+> assembled to answer. The correct frame for reading this repo against the proof is
+> `Phase10_DualStrandToZeta/math/theta_lift_dsr_comparison.md` — the shape-language resembles the
+> theta-lift method; the mathematics does not.
+>
+> Phase READMEs carry a matching status banner at the top. Original claim text is
+> preserved unmodified below each banner — **annotated, not deleted**.
+
 ## 📚 Table of Contents
 
 ### Foundation (Phases 1–3.5)
