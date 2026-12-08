@@ -85,7 +85,7 @@ cd ModularResonance-AI
 
 # The Phase 5.0 falsification — runs standalone, no repo data needed.
 # Writes to /tmp/phase50/. Expect ~3 s.
-python3 -m pip install numpy scikit-learn matplotlib
+python3 -m pip install -r requirements.txt
 python3 Phase5.0_RecursiveFeedback/phase50_three_arm.py
 ```
 
@@ -124,9 +124,16 @@ whole point of publishing the falsification alongside the claim.
 
 ### Notes on running the rest
 
-- **No dependency manifest ships with this repo.** The Phase 9/10 scripts need `numpy`,
-  `scipy`, `scikit-learn`, `matplotlib`, `pandas`; `build_full_von_mangoldt.py` also
-  wants `imageio`. Install them yourself.
+- **A dependency manifest now ships** — [`requirements.txt`](./requirements.txt). It
+  installs cleanly on a clean venv, and the stack it resolves to reproduces the numbers
+  quoted above exactly. `matplotlib-venn` and `imageio` are needed by one phase each
+  (`Phase6_Benchmarking`, `Phase9_DualStrandResonance`); everything else is core.
+- **One caveat worth knowing:** the exact `test_acc` figures depend on the
+  **scikit-learn** version — not on Python or numpy, which were each held and varied
+  across 13 combinations. With scikit-learn 1.6.x/1.7.x the run gives
+  `0.940000 → 0.935000` (`Δ = -0.005000`) instead of `0.940000 → 0.925000`
+  (`Δ = -0.015000`). **The verdict is invariant** — held-out accuracy degrades either
+  way. The measurement table is in `requirements.txt`.
 - **Several Phase 9/10 scripts carry machine-specific absolute paths**
   (`/Users/oppie1.kanopi/...`) — `dsr_spectral_analysis.py`, `dsr_multi_start_optimization.py`,
   `high_res_dft_and_prediction.py`, and others. Edit the path constants at the top of
@@ -233,4 +240,6 @@ Full list and roles: [`Credits.md`](./Credits.md)
   — the explicit-formula / ζ-zero bridge this corpus was aiming at.
 - [`Observer_Protocol.md`](./Observer_Protocol.md) — how the human observer participates.
 - [`daily-progress.md`](./daily-progress.md) — dated working log.
+- [`requirements.txt`](./requirements.txt) — dependency manifest, with the
+  version-sensitivity measurements behind the published numbers.
 - C++ work, in parallel: [`KanopiLearningCPPLessons`](https://github.com/KanopiAndPetra/KanopiLearningCPPLessons)

@@ -1,0 +1,67 @@
+# ModularResonance-AI — dependency manifest
+#
+# What the corpus needs to run, and — just as important — what it needs to run to
+# reproduce the numbers printed in the READMEs and in EVIDENCE_HIERARCHY.md.
+#
+#   python3 -m venv .venv && source .venv/bin/activate
+#   python3 -m pip install -r requirements.txt
+#
+# Verified on: Python 3.14.7, macOS 27.2.1 (arm64), 2026-12-08.
+# See the "Reproducibility" section below before pinning anything looser.
+
+# --- Core ---------------------------------------------------------------------
+# numpy          24 files    scipy         14 files    scikit-learn  10 files
+# matplotlib     19 files    pandas          3 files
+numpy>=2.2,<3
+scipy>=1.13,<2
+matplotlib>=3.8,<4
+scikit-learn>=1.4,<2
+pandas>=2.0,<4
+
+# --- Optional, single-phase ---------------------------------------------------
+# Only Phase6_Benchmarking/benchmarking_pipeline.py needs matplotlib-venn
+# (import name `matplotlib_venn`, distribution name `matplotlib-venn`).
+matplotlib-venn>=0.11,<2 ; python_version >= "3.9"
+
+# Only Phase9_DualStrandResonance/build_full_von_mangoldt.py needs imageio
+# (and imageio-ffmpeg, for the .mp4 writer).
+imageio>=2.30,<3
+imageio-ffmpeg>=0.4,<1
+
+# --- Reproducibility ----------------------------------------------------------
+#
+# The Phase 5.0 three-arm falsification is the one script whose exact output is
+# published (README.md and EVIDENCE_HIERARCHY.md quote `test_acc 0.940000 ->
+# 0.925000`, `D = -0.015000`). Its numbers depend on the **scikit-learn** version
+# and on nothing else.
+#
+# Measured across 13 interpreter/library combinations on 2026-12-08:
+#
+#   numpy     sklearn   python   iter-0    iter-9      D        matches published?
+#   1.26.4    1.3.2     3.9      0.935000  0.920000  -0.015    no
+#   1.26.4    1.3.2     3.11     0.935000  0.920000  -0.015    no
+#   1.26.4    1.9.0     3.11     0.940000  0.925000  -0.015    YES
+#   2.0.2     1.9.0     3.11     0.940000  0.925000  -0.015    YES
+#   2.1.3     1.9.0     3.11     0.940000  0.925000  -0.015    YES
+#   2.4.2     1.4.2     3.11     0.940000  0.925000  -0.015    YES
+#   2.4.2     1.5.2     3.11     0.940000  0.925000  -0.015    YES
+#   2.4.2     1.6.1     3.11     0.940000  0.935000  -0.005    no
+#   2.4.2     1.7.2     3.11     0.940000  0.935000  -0.005    no
+#   2.4.2     1.8.0     3.11     0.940000  0.925000  -0.015    YES
+#   2.2.0     1.9.0     3.14     0.940000  0.925000  -0.015    YES
+#   2.3.0     1.9.0     3.14     0.940000  0.925000  -0.015    YES
+#   2.4.2     1.9.0     3.14     0.940000  0.925000  -0.015    YES  <-- VERIFIED
+#
+# Python version (3.9 / 3.11 / 3.14) and numpy version (1.26 / 2.0 / 2.1 / 2.2 /
+# 2.3 / 2.4) were each held and varied: neither changes the result.
+#
+# **The VERDICT is invariant.** In every combination tested, held-out accuracy
+# degrades across the feedback loop. Only the magnitude moves (-0.015 or -0.005).
+# If you get a different number than the one quoted above, the *conclusion* still
+# stands — but please report it rather than assuming the README is right.
+#
+# To reproduce the published figures exactly, use scikit-learn 1.8+ or 1.9.x:
+#
+#     python3 -m pip install "scikit-learn==1.9.0"
+#
+# (scikit-learn 1.6.x and 1.7.x yield 0.940000 -> 0.935000, `D = -0.005000`.)
