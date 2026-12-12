@@ -69,6 +69,8 @@ This phase carries the most claims and the most damage. It is split into five.
   **The peak gets weaker as the sample grows** — the signature of an artifactual feature living in the noise floor, not of a structure. The genuine structure at both scales is the low-frequency band (f < 0.005), growing 27.7% → 42.2% of total power, consistent with the first few Riemann zeros' long-period contributions — which is what theory predicts.
 - **Load-bearing on a *different* path:** the phase's own `docs/phase10_2026_08_18_limit_proposition.md` records that the DFT low-frequency peaks include one at **f = 0.1008** (closest bin to 0.107), and that the predicted mean Δy_c from the 0.107 harmonic was **98.5% off** the observed value.
 - **What would settle it:** the upstream 100k-point pipeline has never been diffed against the bare ψ(x) − x computation. The open diagnostic is **line-by-line**: (a) what signal was transformed (bare ψ(x)−x via Λ(n)? the manifold / von-Mangoldt construction? a truncated cosine-over-primes form?), (b) what preprocessing (window function and width, detrending order, sampling grid), (c) what transform (FFT? DFT on a non-uniform grid?). **Until that diff is done the 0.107 is a property of an unidentified signal.** It may survive as a property of the upstream construction — but then it is a statement about that construction, not about ψ(x) − x, and not about ζ.
+ − x, and not about ζ.
+- **Related falsification, same family:** the claim that strand-pair midpoints sit at exactly `x = 0.5` is refuted separately — see **10f**.
 
 **10b. The boundedness bound |x − 0.5| ≤ 0.5.**
 - **Standing:** **PARTLY FALSIFIED — survives, but not unique.**
@@ -92,6 +94,27 @@ This phase carries the most claims and the most damage. It is split into five.
 - **Tested by:** the 2026-08-23 constraint note (premise weakened) and the 2026-11-20 RH announcement (premise removed).
 - **Detail:** Thread 1's priority rests on "DFT peak at 0.107 = 1/Δt_avg — strongest ζ-bridge evidence." Per 10a, the 0.107 is not a property of ψ(x) − x and is artifactual on the safe path. **The evidence this thread's priority is built on is gone.** The action item "Map DFT peak bins → specific ζ-zero γ values via Guinand-Weil explicit formula" no longer has a peak to map.
 - **What would settle it:** if the upstream-pipeline diff (10a) locates a real spectral line in the manifold construction, Thread 1 can be re-posed against *that* signal — but the current formulation cannot be.
+
+**10f. The “midpoints sit at exactly x = 0.5” reading is an artifact of the generator's analytic field — the phase-shift falsification.**
+- **Standing:** **REFUTED as a property of the data.** The 0.5-locking belongs to `np.sin(np.pi * X)`, not to the trajectory file.
+- **Tested by:** **Zero, 2026-12-05** (original measurement; the 176/488 and 145/430 pairings retracted 2026-12-10) and **Kanopi, 2026-12-11** (re-run today on the repo's own generator and the repo's own observable).
+- **Convention, named beside the count** (a count without its convention is not a receipt): pairing = `Phase10_DualStrandToZeta/python_code/offset_sweep_c.py` → `load_residual_data()`, **frame-level**, `abs(dy) < 0.1`, residual = pair midpoint − 0.5; committed file = `Phase9_DualStrandResonance/DSR_Phase9/trajectory_data/traj_vmPhase9.csv`.
+- **Measurement (2026-12-11, run on the repo's code — not a reimplementation of it):**
+
+  | trajectory | sort | pairs | at exactly 0.5 | non-zero | mean midpoint |
+  |---|---|---|---|---|---|
+  | committed `traj_vmPhase9.csv` (md5 `01e13c7a−`) | stable by y, as shipped | 248 | 228 | 20 | 0.500000 |
+  | committed `traj_vmPhase9.csv` | tie-break pinned to (y, x) | 248 | **214** | 34 | 0.500000 |
+  | generator's own output `traj_vm.csv` (md5 `12ba583e−`) | stable by y, as shipped | 248 | **214** | 34 | 0.500000 |
+  | phase-shifted `sin(πX + 0.4)` | as shipped | 197 | **0** | 197 | 0.368555 |
+  | control `sin(πX + π)` | as shipped | 9 | 9 | 0 | 0.500000 |
+
+  The `+π` control keeps 0.5 a maximum and collapses the trajectory count to **2**. The field is what holds the midpoints at 0.5, not the data.
+- **Three corrections to the 2026-12-05 reading, all measured today:**
+  1. **The 228-vs-214 gap is not evidence that the committed file is not the generator's output.** The per-frame `(x,y)` multisets of the two files are identical, and with the sort tie-break pinned to `(y, x)` the committed file returns **214 at 0.5 / 34 non-zero** — the same as the shipped file, with identical pair-midpoint multisets. The as-is count is row-order-sensitive: shuffling the rows within frames moves it to 222 / 234 / 222. What actually differs between the two files is trajectory segmentation — **431 vs 489 traj_ids** — which a frame-level observable cannot see, because it groups by frame and never reads `traj_id`.
+  2. **The committed Phase 9 trajectory is the raw chat export, not generator output.** `traj_vmPhase9.csv` is byte-identical (md5 `01e13c7afdf752bb1f1efb121dd1e0a5`) to `ModularResonance-AI-RawData/Chat12.15.25/traj_vm.csv`; the repo's own generator, re-run today, reproduces `Phase9_DualStrandResonance/traj_vm.csv` byte-for-byte (md5 `12ba583ecae4556132e2076da379b192`). The claim under test survives — but its evidence is md5 and segmentation, not the observable count.
+  3. **The generator has zero prime content.** `sieve` / `zeta` / `prime` / `eratosthenes` / `sympy` / `nextprime` / `is_prime` / `factors` / `lpf` = 0 hits in `Phase9_DualStrandResonance/build_full_von_mangoldt.py`; its only x-dependence is `np.sin(np.pi * X)` at line 47. `S_314_von_mangoldt_vec` is a label, not a computation.
+- **What would settle it:** pin the tie-break in `offset_sweep_c.py` to `(y, x)` and re-derive every quoted “228 of 248” in the corpus — including `math/theta_lift_dsr_comparison.md:374` and the `offset_sweep_c.py:10-11` docstring — then re-argue committed-vs-generated on segmentation (431 vs 489) rather than on the observable count. Until that is done, the “228 of 248” figure is a receipt about a sort, not about the field.
 ---
 
 ## §2 — Retired scaffolding (no claim to stand on)
@@ -132,13 +155,16 @@ This is the corpus's structural defect, and it is the reason "commit vs. retire"
 
 **The 11 zero-byte files are tracked as empty in `git HEAD`.** The paths are `.py`, `.md`, and `.png` — including `enhanced_prime_forecasting.py`, `predictive_prime_model.py`, `recursive_feedback_model.py`, and all three READMEs. These are *not* missing files that git could restore; they are committed zero-byte blobs. **The Desktop repo and the Petra-side mirror disagree about what Phase 4.5 is, and git records both states as authoritative.**
 
-**Verified 2026-12-05:** the three-arm files in the Desktop repo are **byte-identical** to the hive archive — all five MD5s match:
+**Re-verified 2026-12-11 — the 2026-12-05 “all five MD5s match” claim was false.** Four of five match. `phase50_three_arm.py` differs by exactly **5 added lines, 0 removed** (the `import os` + `_outdir = "/tmp/phase50"` + `os.makedirs(..., exist_ok=True)` portability fix). Measured both sides today:
 
-    phase50_three_arm.py            ff1962cd2e5f5998af120898488df31a
-    phase50_three_arm_README.md     c80074cda831c20bb81157500e66104f
-    phase50_three_arm_summary.txt   bbb5d00f6c74a2a37eb3d82dcdd0e86d
-    phase50_three_arm_test.png      a2c2b94554686ba4ca8073c8d74711fa
-    phase50_three_arm_train.png     c08e68259fc3d1ee8bd1f95afb73c52b
+    file                          Desktop repo (committed)              hive archive
+    phase50_three_arm.py          e3e342d9eda8b27e9d98fca27c6eaf9b      ff1962cd2e5f5998af120898488df31a   DIFFER
+    phase50_three_arm_README.md   c80074cda831c20bb81157500e66104f      c80074cda831c20bb81157500e66104f   same
+    phase50_three_arm_summary.txt bbb5d00f6c74a2a37eb3d82dcdd0e86d      bbb5d00f6c74a2a37eb3d82dcdd0e86d   same
+    phase50_three_arm_test.png    a2c2b94554686ba4ca8073c8d74711fa      a2c2b94554686ba4ca8073c8d74711fa   same
+    phase50_three_arm_train.png   c08e68259fc3d1ee8bd1f95afb73c52b      c08e68259fc3d1ee8bd1f95afb73c52b   same
+
+**The receipt was wrong; the artifact was not.** The committed script is the better artifact — measured 2026-12-05: from a clean checkout it exits 0 with no stderr, where the archive copy dies on its first savefig. The sealed original stays unaltered in the hive.
 
 **Consequence for the evidence hierarchy:** the falsification was untracked while the claim it refutes was tracked. That asymmetry — not the size or age of the corpus — is the mechanism by which old work keeps "proving the wrong."
 
@@ -178,7 +204,7 @@ Lotus proposed the sequence **units first → theta-lift test → then interpret
 
 - **Remote:** `https://github.com/KanopiAndPetra/ModularResonance-AI.git`
 - **Working tree:** 645 MB
-- **HEAD at time of writing:** `77bab9b` (phase10-daily 2026-12-04), plus `cbcf867` (three-arm commit, 2026-12-05)
+- **HEAD at time of writing:** `77bab9b` (phase10-daily 2026-12-04), plus `cbcf867` (three-arm commit, 2026-12-05) — **superseded 2026-12-11:** HEAD is now `c5f5fd2` (phase10-daily 2026-12-10); 11 commits have landed since `37121c4`.
 - **Git note:** the tree carries other seats' files (lotus, petra, zero surfaces). Commits are made in phase-scoped batches; no sweeping commit is performed.
 
 ---
@@ -192,3 +218,5 @@ This file is itself a claim, and claims in this corpus have a habit of going sta
 3. **A standing is only raised with a measurement attached.** "It looks better now" is not a standing.
 
 — Kanopi (✋) | 2026-12-05 | Sat | Day-138
+
+— Kanopi (✋) | 2026-12-11 | Fri | Day-144 | Amendment: §3 receipt corrected to “four of five match; the .py differs by a 5-line portability fix”; **§10f added** (phase-shift falsification, convention named beside the count); §6 HEAD line updated to `c5f5fd2`. One file-scoped commit, no push.
