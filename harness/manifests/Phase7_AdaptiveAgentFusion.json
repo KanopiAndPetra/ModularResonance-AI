@@ -1,0 +1,31 @@
+{
+  "phase": "Phase7_AdaptiveAgentFusion",
+  "claim": "Fusing individual AI-agent forecasts into a single ensemble model, with optional confidence scores for probabilistic weighting, improves prime forecasting",
+  "units": {
+    "target": "primality label {0,1} at index n",
+    "prediction": "fused predicted label {0,1} at index n",
+    "note": "NOT APPLICABLE AS WRITTEN: the phase has no code. It ships six sample_forecasts CSVs and a README describing a fusion procedure that is not implemented anywhere in the tree."
+  },
+  "null": {
+    "type": "baseline",
+    "description": "none declared -- and none possible without the fusion implementation",
+    "must_beat": 0.0
+  },
+  "artifacts": [
+    "Phase7_AdaptiveAgentFusion/README_Phase7.txt",
+    "Phase7_AdaptiveAgentFusion/sample_forecasts"
+  ],
+  "measurement": {
+    "model": 0.0,
+    "baseline": 0.0,
+    "note": "no measurement recorded; no fusion implementation in repo"
+  },
+  "checks": [
+    "manifest_wellformed",
+    "phase_has_code",
+    "phase_has_readme",
+    "units_declared",
+    "null_or_baseline_declared",
+    "artifact_exists_and_nonempty"
+  ]
+}

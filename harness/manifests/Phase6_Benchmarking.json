@@ -1,0 +1,37 @@
+{
+  "phase": "Phase6_Benchmarking",
+  "claim": "Multi-AI prime-forecasting pipeline scores precision/recall 1.000 against trial-division labels on n=1000-1999",
+  "units": {
+    "target": "primality label {0,1} from trial division",
+    "prediction": "predicted label {0,1} from a model forecast file",
+    "note": "A forecast must not be derivable from the scorer's answer key. The two must be distinguishable objects, not the same bytes."
+  },
+  "null": {
+    "type": "baseline",
+    "description": "one-hot n mod 30 trial-division baseline (AUC 0.923)",
+    "must_beat": 0.923
+  },
+  "answer_key": "Phase6_Benchmarking/sample_forecasts/Pi.csv",
+  "forecast_dir": "Phase6_Benchmarking/sample_forecasts",
+  "artifacts": [
+    "Phase6_Benchmarking/sample_forecasts/Pi.csv",
+    "Phase6_Benchmarking/sample_forecasts/Bard.csv",
+    "Phase6_Benchmarking/sample_forecasts/Grok3.csv",
+    "Phase6_Benchmarking/README_Phase6.0.md"
+  ],
+  "measurement": {
+    "model": 1.0,
+    "baseline": 1.0,
+    "note": "pipeline-reported precision/recall 1.000; identical to the label-copy baseline"
+  },
+  "checks": [
+    "manifest_wellformed",
+    "phase_has_code",
+    "phase_has_readme",
+    "units_declared",
+    "null_or_baseline_declared",
+    "label_not_byte_identical_to_answer_key",
+    "beats_declared_baseline",
+    "artifact_exists_and_nonempty"
+  ]
+}

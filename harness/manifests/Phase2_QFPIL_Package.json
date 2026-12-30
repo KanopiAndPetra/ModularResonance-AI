@@ -1,0 +1,31 @@
+{
+  "phase": "Phase2_QFPIL_Package",
+  "claim": "Fourier projection of time-evolved modular Hamiltonian prime states shows overlap with QFPIL-predicted prime-dense zones",
+  "units": {
+    "target": "spectral frequency (per time-step, since the transform axis is the time index)",
+    "prediction": "spectral peak frequency",
+    "note": "CRITICAL: the script's own comment says 'Simulated example data ... (to be replaced with actual evolution)'. np.random.seed(0); wave_amplitudes = np.random.rand(time_steps, states). The signal is RANDOM NOISE. Any 'resonance' is the spectrum of a uniform random draw."
+  },
+  "null": {
+    "type": "baseline",
+    "description": "the spectrum of uniform random noise of the same shape -- since the input IS uniform random noise, the model must beat its own input distribution to claim anything",
+    "must_beat": 0.0
+  },
+  "artifacts": [
+    "Phase2_QFPIL_Package/fourier_spectrum_comparison (1).png",
+    "Phase2_QFPIL_Package/README.md"
+  ],
+  "measurement": {
+    "model": 0.0,
+    "baseline": 0.0,
+    "note": "no measurement recorded -- no claim was ever measured; the script plots a seeded random draw"
+  },
+  "checks": [
+    "manifest_wellformed",
+    "phase_has_code",
+    "phase_has_readme",
+    "units_declared",
+    "null_or_baseline_declared",
+    "artifact_exists_and_nonempty"
+  ]
+}

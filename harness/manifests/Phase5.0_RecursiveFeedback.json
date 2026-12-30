@@ -1,0 +1,32 @@
+{
+  "phase": "Phase5.0_RecursiveFeedback",
+  "claim": "Feeding a Random Forest's own predictions back as an extra feature column produces a sustained increase in model accuracy",
+  "units": {
+    "target": "held-out test accuracy in [0,1]",
+    "prediction": "held-out test accuracy in [0,1]",
+    "note": "Both sides are accuracy on the same held-out split; no comparison is valid across different splits."
+  },
+  "null": {
+    "type": "null-change",
+    "description": "delta = 0 -- a feedback loop that does not change accuracy is the null; feedback must strictly improve",
+    "must_beat": 0.0
+  },
+  "artifacts": [
+    "Phase5.0_RecursiveFeedback/phase50_three_arm.py",
+    "Phase5.0_RecursiveFeedback/README_Phase5.0.md"
+  ],
+  "measurement": {
+    "model": 0.925,
+    "baseline": 0.94,
+    "note": "Arm C held-out test_acc 0.940 -> 0.925, delta = -0.015 over 10 splits; degraded 10/10"
+  },
+  "checks": [
+    "manifest_wellformed",
+    "phase_has_code",
+    "phase_has_readme",
+    "units_declared",
+    "null_or_baseline_declared",
+    "beats_declared_baseline",
+    "artifact_exists_and_nonempty"
+  ]
+}

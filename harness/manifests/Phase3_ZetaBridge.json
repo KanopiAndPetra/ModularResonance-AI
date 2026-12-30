@@ -1,0 +1,31 @@
+{
+  "phase": "Phase3_ZetaBridge",
+  "claim": "The complex trajectory of Xi(n) = Omega^2(n)*exp(-n^beta) exhibits phase-locked arcs and resonance patterns aligned with the nontrivial zeros of zeta(s)",
+  "units": {
+    "target": "complex-plane position of Xi(n) (dimensionless), to be compared against zeta-zero positions (Re=0.5, Im=gamma)",
+    "prediction": "complex-plane position of Xi(n)",
+    "note": "MISMATCH: Xi(n) is plotted in an ARBITRARY complex plane. No normalization, no affine map, and no scale is declared that would put Re(Xi) on the 0-1 critical-line scale or Im(Xi) on the gamma scale. The README calls it 'zeta alignment' with no alignment transform in evidence."
+  },
+  "null": {
+    "type": "baseline",
+    "description": "random-walk / uniform-phase null: replace exp(i*delta^3) with a uniform random phase and recompute the trajectory statistics",
+    "must_beat": 0.0
+  },
+  "artifacts": [
+    "Phase3_ZetaBridge/zeta_alignment_spectrum.png",
+    "Phase3_ZetaBridge/README_Phase3.3.md"
+  ],
+  "measurement": {
+    "model": 0.0,
+    "baseline": 0.0,
+    "note": "no measurement recorded -- a plot with no alignment statistic and no null"
+  },
+  "checks": [
+    "manifest_wellformed",
+    "phase_has_code",
+    "phase_has_readme",
+    "units_declared",
+    "null_or_baseline_declared",
+    "artifact_exists_and_nonempty"
+  ]
+}

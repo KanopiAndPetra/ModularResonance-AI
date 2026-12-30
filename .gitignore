@@ -22,3 +22,6 @@ ModularResonance-AI-RawData/
 # Large JSON guard (results > 1MB tracked normally; flag anything larger)
 # (uncomment to enforce)
 # python_code/*.json diff=json
+
+# harness report output
+harness/report.json

@@ -1,0 +1,23 @@
+{
+  "phase": "Phase1_ModularHamiltonian_PrimeStates",
+  "claim": "A modular Hamiltonian over twin primes produces prime states with a characteristic signature",
+  "units": {
+    "target": "Hamiltonian matrix element / eigenvalue (dimensionless, per the stated coupling)",
+    "prediction": "simulated eigenvalue from the 40-line simulation",
+    "note": "The 0.25 coupling is hand-picked with no derivation, and the matrix is real symmetric (a graph Laplacian) with no modular arithmetic in it despite the name."
+  },
+  "null": {
+    "type": "baseline",
+    "description": "random-graph Laplacian of the same size and degree sequence",
+    "must_beat": 0.0
+  },
+  "artifacts": ["Phase1_ModularHamiltonian_PrimeStates/README.md"],
+  "checks": [
+    "manifest_wellformed",
+    "phase_has_code",
+    "phase_has_readme",
+    "units_declared",
+    "null_or_baseline_declared",
+    "artifact_exists_and_nonempty"
+  ]
+}

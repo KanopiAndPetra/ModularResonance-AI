@@ -1,0 +1,32 @@
+{
+  "phase": "Phase8_InteractiveEnsemble",
+  "claim": "Prime forecasting agents can interactively adjust their predictions using feedback from prior iterations, creating a self-tuning loop; frequency-domain calibration weights refine the signal",
+  "units": {
+    "target": "forecast value / signal score (per n)",
+    "prediction": "calibrated score (per n)",
+    "note": "The two functions take arbitrary inputs and return arbitrary outputs. calibrate() multiplies an FFT by freq_weights and inverse-FFTs; no units for either are declared, and no call site anywhere in the tree provides them."
+  },
+  "null": {
+    "type": "baseline",
+    "description": "none declared -- and none possible: the functions are never called, so no output is ever compared to anything",
+    "must_beat": 0.0
+  },
+  "artifacts": [
+    "Phase8_InteractiveEnsemble/README.md",
+    "Phase8_InteractiveEnsemble/prime_resonance_plot.png",
+    "Phase8_InteractiveEnsemble/Calibrated Prime Resonance Signal.png"
+  ],
+  "measurement": {
+    "model": 0.0,
+    "baseline": 0.0,
+    "note": "no measurement recorded; functions have no caller in the tree (Petra's finding)"
+  },
+  "checks": [
+    "manifest_wellformed",
+    "phase_has_code",
+    "phase_has_readme",
+    "units_declared",
+    "null_or_baseline_declared",
+    "artifact_exists_and_nonempty"
+  ]
+}

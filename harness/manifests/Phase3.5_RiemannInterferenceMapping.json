@@ -1,0 +1,31 @@
+{
+  "phase": "Phase3.5_RiemannInterferenceMapping",
+  "claim": "Omega^2(n) nodes exhibit clustering and oscillations that align closely with the positioning of Riemann zeta zeros along the critical line",
+  "units": {
+    "target": "zeta-zero height gamma (units of imaginary height) and Re(s) = 0.5",
+    "prediction": "position of an Omega^2(n) node",
+    "note": "NOT APPLICABLE AS WRITTEN: the phase has no code. The PNG was produced by a script that is not in the repo, so the claim is unreproducible and its alignment transform is unknown."
+  },
+  "null": {
+    "type": "baseline",
+    "description": "none declared -- and none possible without the generating script",
+    "must_beat": 0.0
+  },
+  "artifacts": [
+    "Phase3.5_RiemannInterferenceMapping/Phase3.5_README.md",
+    "Phase3.5_RiemannInterferenceMapping/Phase3.5_RiemannInterferenceMapping.png"
+  ],
+  "measurement": {
+    "model": 0.0,
+    "baseline": 0.0,
+    "note": "no measurement recorded; no generating script in repo"
+  },
+  "checks": [
+    "manifest_wellformed",
+    "phase_has_code",
+    "phase_has_readme",
+    "units_declared",
+    "null_or_baseline_declared",
+    "artifact_exists_and_nonempty"
+  ]
+}

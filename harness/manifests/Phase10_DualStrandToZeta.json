@@ -1,0 +1,35 @@
+{
+  "phase": "Phase10_DualStrandToZeta",
+  "claim": "DFT residual of the DSR manifold has a dominant peak at f0 = 0.1073558648, matching the zeta-zero mean spacing 2*pi/y_max = 0.1057811040 to 1.4887 percent",
+  "units": {
+    "target": "2*pi/y_max -- a frequency in per-unit-y (y = log T)",
+    "prediction": "f0 -- claimed as a frequency in the same per-unit-y units",
+    "note": "MISMATCH FOUND 2026-12-05: dsr_spectral_analysis.py:165 sets dt = 1.0, so the DFT axis is FRAME INDEX, not y. f0 * 503 = 54.0000000000 exactly -> f0 is DFT bin 54 of a 503-point transform, a bin index, not a measured rate. The 1.4887 percent is 54/503 compared against 2*pi/y_max."
+  },
+  "null": {
+    "type": "shuffle",
+    "description": "shuffled-y null: permute y against the residuals and redo the y-domain DFT; and frame-index vs y-domain spectrum comparison",
+    "must_beat": 0.0
+  },
+  "n_samples": 503,
+  "artifacts": [
+    "Phase10_DualStrandToZeta/python_code/spectral_analysis_results.json",
+    "Phase10_DualStrandToZeta/python_code/phase10_acf_diagnosis.json",
+    "Phase10_DualStrandToZeta/python_code/boundedness_results.json"
+  ],
+  "measurement": {
+    "model": 0.10735586481113318,
+    "baseline": 0.10578110398911578,
+    "note": "model=f0 (frame-index bin 54/503); baseline=2*pi/y_max; the two are in different units"
+  },
+  "checks": [
+    "manifest_wellformed",
+    "phase_has_code",
+    "phase_has_readme",
+    "units_declared",
+    "null_or_baseline_declared",
+    "spectral_axis_units_match_target",
+    "bin_index_not_reported_as_frequency",
+    "artifact_exists_and_nonempty"
+  ]
+}

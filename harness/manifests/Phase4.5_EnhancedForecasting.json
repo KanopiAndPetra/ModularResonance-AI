@@ -1,0 +1,30 @@
+{
+  "phase": "Phase4.5_EnhancedForecasting",
+  "claim": "A Random Forest over 4 engineered features (amplitude, derivative, moving average, phase angle) predicts primality, evaluated via ROC/AUC",
+  "units": {
+    "target": "primality label {0,1} at index n",
+    "prediction": "predicted label {0,1} at index n",
+    "note": "No feature may be constructed from the label at index n. Phase 4.5's phase-angle feature arg(Xi(n)) is derived from pi(n) and therefore reads its own answer."
+  },
+  "null": {
+    "type": "baseline",
+    "description": "one-hot n mod 30 trial-division baseline (AUC 0.923)",
+    "must_beat": 0.923
+  },
+  "artifacts": ["Phase4.5_EnhancedForecasting/README_Phase4.5.md"],
+  "measurement": {
+    "model": 0.967,
+    "baseline": 0.923,
+    "note": "pipeline-reported CV AUC; above baseline only because the derivative feature inherits the pi(n)-pi(n-1) step"
+  },
+  "checks": [
+    "manifest_wellformed",
+    "phase_has_code",
+    "phase_has_readme",
+    "units_declared",
+    "null_or_baseline_declared",
+    "no_feature_reads_own_label",
+    "beats_declared_baseline",
+    "artifact_exists_and_nonempty"
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "phase": "Phase4_PredictiveModeling",
+  "claim": "The amplitude |Xi(n)| of the quasi-fractal Omega^2(n) wave transform is a predictive feature for primality, fitted with Logistic Regression",
+  "units": {
+    "target": "primality label {0,1} at index n",
+    "prediction": "predicted label {0,1} at index n",
+    "note": "LEAKAGE: delta_vals derives from pi_vals = pi(n), and pi(n) - pi(n-1) = 1 exactly when n is prime. The README attributes 'no primes predicted' to conservatism; the cron analysis of 2026-10-28 found it is a scaling bug (|Xi| spans 3e-08 to 1.4e+10, ratio 4.5e+17) putting the decision threshold at -4.3e-08 while all amplitudes are positive."
+  },
+  "null": {
+    "type": "baseline",
+    "description": "one-hot n mod 30 trial-division baseline (CV AUC 0.923); and a pi-shuffle null (AUC 0.718)",
+    "must_beat": 0.923
+  },
+  "artifacts": [
+    "Phase4_PredictiveModeling/README_Phase4.0.md",
+    "Phase4_PredictiveModeling/predictive_primes_plot.png"
+  ],
+  "measurement": {
+    "model": 0.599,
+    "baseline": 0.923,
+    "note": "CV AUC for |Xi| amplitude alone, from the 2026-10-28 independent rebuild; the one-hot n mod 30 baseline gets 0.923"
+  },
+  "checks": [
+    "manifest_wellformed",
+    "phase_has_code",
+    "phase_has_readme",
+    "units_declared",
+    "null_or_baseline_declared",
+    "no_feature_reads_own_label",
+    "beats_declared_baseline",
+    "artifact_exists_and_nonempty"
+  ]
+}

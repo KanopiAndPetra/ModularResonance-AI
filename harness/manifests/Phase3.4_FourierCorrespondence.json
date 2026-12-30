@@ -1,0 +1,32 @@
+{
+  "phase": "Phase3.4_FourierCorrespondence",
+  "claim": "Fourier decomposition of Xi(n) = Omega^2(n)*exp(-n^beta) reveals dominant harmonic signatures in the prime distribution, possibly aligned with zeta-function harmonics",
+  "units": {
+    "target": "spectral frequency on the index axis (fftfreq(len(n_vals), d=1) -- units of 1 per integer n)",
+    "prediction": "spectral peak frequency",
+    "note": "The transform is on the index n (d=1), so frequencies are per-n, NOT physical. Any comparison against a zeta-zero spacing (units per unit log T) would be a unit mismatch of exactly the Phase 10 kind."
+  },
+  "null": {
+    "type": "baseline",
+    "description": "shuffled-delta null: permute delta_vals and recompute the spectrum; plus a pure smooth-trend control",
+    "must_beat": 0.0
+  },
+  "artifacts": [
+    "Phase3.4_FourierCorrespondence/fourier_spectrum_xi.png",
+    "Phase3.4_FourierCorrespondence/README_Phase3.4.md"
+  ],
+  "measurement": {
+    "model": 0.0,
+    "baseline": 0.0,
+    "note": "no measurement recorded -- the phase plots a spectrum but reports no statistic and no null"
+  },
+  "checks": [
+    "manifest_wellformed",
+    "phase_has_code",
+    "phase_has_readme",
+    "units_declared",
+    "null_or_baseline_declared",
+    "spectral_axis_units_match_target",
+    "artifact_exists_and_nonempty"
+  ]
+}

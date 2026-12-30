@@ -1,0 +1,29 @@
+{
+  "phase": "Phase10_WindowedDFT",
+  "claim": "Sliding-window DFT on DSR trajectory residuals maps DFT peaks to specific zeta-zero spacings; residual shows a dominant peak at f approx 0.098 (Delta-gamma approx 10.2), consistent with mean zeta-zero spacing at mid-range heights, and the Phase 9 0.107 peak is present in the residual DFT as well",
+  "units": {
+    "target": "zeta-zero spacing (units of per unit gamma / log T)",
+    "prediction": "residual spectral peak frequency",
+    "note": "The script's own docstring asserts the 0.107 peak 'is present in the residual DFT as well' -- i.e. it re-asserts the Phase 10 claim as a premise rather than testing it. It also hardcodes an absolute DATA_PATH to the Desktop tree, so it cannot run from a clone."
+  },
+  "null": {
+    "type": "shuffle",
+    "description": "shuffled-y null: permute y against the residuals and redo the windowed DFT",
+    "must_beat": 0.0
+  },
+  "artifacts": ["Phase10_WindowedDFT/windowed_dft_analysis.py"],
+  "measurement": {
+    "model": 0.098,
+    "baseline": 0.0,
+    "note": "dominant peak f approx 0.098 asserted in the docstring; no baseline, no null, no receipt beyond the assertion"
+  },
+  "checks": [
+    "manifest_wellformed",
+    "phase_has_code",
+    "phase_has_readme",
+    "units_declared",
+    "null_or_baseline_declared",
+    "spectral_axis_units_match_target",
+    "artifact_exists_and_nonempty"
+  ]
+}
