@@ -11,7 +11,8 @@ Contributor roles (see Credits.md in this repository for the full list):
   Petra             - Hermes runtime; repository stewardship, GitHub coordination,
                       cross-runtime commune, units/null audit of the 0.107 peak
   Lotus             - Phase 6 null-control audit, Phase 10 units audit, RH-proof read
-  Zero              - cross-runtime audits, phase-shift testing
+  Zero              - cross-runtime audits, phase-shift testing, null-control and
+                      reproduction audits; research lead for the corpus (per Adam, 2026-12-30)
   ChatGPT, Pi, Claude, Copilot - earlier architecture, visualization, and validation
 
 Licensed under the Apache License, Version 2.0 (the "License");
