@@ -628,7 +628,23 @@ def main():
             x1, x2 = v2[k][1], v2[k + 1][1]
             if (x1 - 0.5) * (x2 - 0.5) < 0:
                 per_strand.append(t)
-    res_i = {"total_rows": len(rows), "rows_with_x_and_y": len(valid),
+    # the merge, measured: VM and LOG share a y-lattice, so concatenating them
+    # OVERLAPS them -- coincident positions manufacture clustering that exists in
+    # neither trajectory alone. This is the number the repo doc cites.
+    comb = np.sort(np.concatenate([cx, cl]))
+    comb_gaps = np.diff(comb)
+    n_distinct_comb = int(len(np.unique(comb)))
+    n_zero_gaps = int(np.sum(comb_gaps == 0))
+    print("  the merge, measured      : %d crossings but only %d distinct positions"
+          % (len(comb), n_distinct_comb))
+    print("                           -> %d gaps of EXACTLY zero (the two trajectories'"
+          % n_zero_gaps)
+    print("                              crossings land on the same y-lattice)")
+    print()
+    res_i = {"merged_crossings": int(len(comb)),
+             "merged_distinct_positions": n_distinct_comb,
+             "merged_exact_zero_gaps": n_zero_gaps,
+             "total_rows": len(rows), "rows_with_x_and_y": len(valid),
              "distinct_traj_id": len(set(ids)), "distinct_frame": len(set(r.get("frame","") for r in rows)),
              "distinct_y_levels": int(len(uy)), "max_rows_per_level": int(cnt.max()),
              "mean_rows_per_level": float(cnt.mean()),
@@ -694,6 +710,9 @@ def main():
               % (out["test_h"]["VM_LOG_separation"], out["test_h"]["VM_MERGED_separation"],
                  out["test_h"]["separation_ratio"], out["test_h"]["indistinguishable"]))
     if "test_i" in out:
+        print("  merge                     : %d crossings but %d distinct positions -> %d exact-zero gaps"
+              % (out["test_i"]["merged_crossings"], out["test_i"]["merged_distinct_positions"],
+                 out["test_i"]["merged_exact_zero_gaps"]))
         print("  root cause               : %d rows = %d traj_ids x %d frames, %d with x+y;"
               % (out["test_i"]["total_rows"], out["test_i"]["distinct_traj_id"],
                  out["test_i"]["distinct_frame"], out["test_i"]["rows_with_x_and_y"]))
