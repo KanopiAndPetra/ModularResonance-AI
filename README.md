@@ -21,7 +21,7 @@ quietly. That record is the most reusable thing in the repo.
 | `k ≈ 0.6146` as a universal constant | **REFUTED** — it was an initialization artifact (41-start multi-start) |
 | `0.107` DFT residual as ζ-zero mean-spacing match | **CONSTRAINED** — not load-bearing; weakens as the sample grows |
 | `\|x − 0.5\| ≤ 0.5` boundedness | **PARTLY FALSIFIED** — the bound holds and is tight; its uniqueness claim does not |
-| LIMIT-1 GUE pair-correlation mechanism | **REFUTED** — measured `R(0) = 2.43` (clustering), not ≈ 0 (level repulsion) |
+| LIMIT-1 GUE pair-correlation mechanism | **REFUTED** — the `R(0) = 2.43` receipt is **withdrawn** (2026-12-30): raw units, merged set, wrong object — see `EVIDENCE_HIERARCHY.md` §10g |
 | Phase 5.0 recursive feedback improves accuracy | **REFUTED** — held-out `test_acc 0.940 → 0.925` |
 | Phase 4.5 prime forecasting AUC | **CONSTRAINED** — label leakage; the feature carries the answer |
 | Phase 6.0 multi-AI benchmark | **PARTLY FALSIFIED** — 8 of 11 "perfect" forecasts are byte-copies of the labels |
