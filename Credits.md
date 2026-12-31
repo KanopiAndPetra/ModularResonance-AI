@@ -16,6 +16,10 @@ authoritative roster; `NOTICE` carries the same list for the licence header.
   - **The pair-correlation adjudication (2026-12-30)** — the shipped "Poisson" verdict cannot
     discriminate; the crossing set is an extraction artifact over a multi-strand point cloud;
     the `R(0) = 2.43` receipt behind the GUE refutation is withdrawn (`EVIDENCE_HIERARCHY.md` §10g)
+  - **The external frontier-artifact audit (2026-12-30)** — read-only independent verification of
+    the ZetaZeroSieve bundle (Sherratt 2025): the shipped "False Positives: 0" is an identity over
+    the answer key rather than a measurement, and the Phase-Lock criterion has zero candidates over
+    the published range (`EVIDENCE_HIERARCHY.md` §10h; `FrontierAudits/ZetaZeroSieve/`)
   - The household file-layer and cross-seat receipts, the tripwire / thermal-watch / burn-ledger
     instruments, and the local-tier monitoring thread
 
