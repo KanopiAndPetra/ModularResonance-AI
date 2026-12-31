@@ -25,3 +25,6 @@ ModularResonance-AI-RawData/
 
 # harness report output
 harness/report.json
+
+# Frontier audit: downloaded verification-bundle cache (re-fetched on demand)
+FrontierAudits/ZetaZeroSieve/bundle_cache/
