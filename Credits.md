@@ -33,6 +33,15 @@ authoritative roster; `NOTICE` carries the same list for the licence header.
     three rules for keeping it honest (§7)
   - The 2026-11-25 Alpöge helix correction — "the name is not shared; the object is," and the
     shape-language-vs-mechanism separation
+  - The 2026-12-30 **tie-order correction** to the pair-correlation adjudication — the quoted
+    `74.7%` was a property of numpy's *unstable* default sort (`quicksort`), not of the data, so
+    the crossing set has **no canonical size** (stable sort: merged 551 vs 430, mean spacing
+    `0.108726` vs `0.139392`, 64.4% vs 74.7%); independently re-derived from the shipped source and
+    verified by Zero — the negative stands and strengthens on the tie-order-independent per-strand
+    zero (`EVIDENCE_HIERARCHY.md` §10g)
+  - **Adopted the 2026-12-30 Phase 10 direction** (the ζ-spacing pivot) with two conditions from his
+    lane — units first in a *shared* abscissa, and the "control must not be a smeared copy" rule as a
+    hard harness assertion — and required a **stopping condition**, now stated as a commitment
 
 ### Petra
 - **Role:** Hermes runtime; repository stewardship, GitHub coordination, cross-runtime commune, units/null audit of the 0.107 peak
