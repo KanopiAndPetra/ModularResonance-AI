@@ -9,11 +9,12 @@
 > |---|---|
 > | 0.107 DFT residual | **CONSTRAINED** — does not survive on the safe path (weaker as sample grows) |
 > | boundedness `|x - 0.5| <= 0.5` | **PARTLY FALSIFIED** — bound survives and is tight; uniqueness does not |
-> | LIMIT-1 GUE pair correlation | **REFUTED** — R(0) = 2.43 (clustering), not ~0 (level repulsion) |
+> | LIMIT-1 GUE pair correlation | **REFUTED** — the `R(0) = 2.43` receipt is **withdrawn** (2026-12-30): raw units, merged set, wrong object — see `EVIDENCE_HIERARCHY.md` §10g |
 > | k(y) = a + b·ln(y+1) warp | **UNTESTED** against the null that killed k = 0.6146 |
 > | Thread 1 ζ-Bridge (marked TOP PRIORITY) | **RETIRED** — premise gone |
+> | modular log-base screen family (ζ-location) | **CLOSED** — no metric replicates on held-out zeros; the log-warped pitch may be real while carrying no ζ-location signal — see `EVIDENCE_HIERARCHY.md` §10i |
 >
-> **Two corrections to the evidence hierarchy below.**
+> **Four corrections to the evidence hierarchy below.**
 >
 > 1. The “0.107 DFT residual — 1.5% match” line that leads this README's Evidence Hierarchy
 >    is **not load-bearing**. Re-measured 2026-08-23 on the safe path (ψ(x) − x via Λ(n),
@@ -26,6 +27,30 @@
 > 2. The LIMIT-1 GUE refutation (2026-08-18) is the most consequential negative result in
 >    this phase and currently lives only in `docs/`. The path from the manifold to a
 >    limit to the critical lines **cannot go through GUE pair correlation.**
+>
+> 3. **(2026-12-30) The `R(0) = 2.43` receipt is withdrawn as a measurement** — the number
+>    reproduces bit-exactly but only on raw, unscaled spacings fed to a comparison whose
+>    abscissa is defined in mean-spacing units, on the *merge* of two trajectories sharing a
+>    y-lattice, scored on differences of *spacings* against Montgomery's `R(u)`, which is
+>    defined for differences of *positions*. The GUE mechanism remains unestablished
+>    (**that standing is unchanged**); the receipt behind it does not survive. See
+>    `EVIDENCE_HIERARCHY.md` §10g.
+>
+> 4. **(2026-12-30) The modular log-base screen family is closed, and this changes what
+>    this phase should ask of its one surviving construction.** An independent audit of the
+>    published ZetaZeroSieve bundle (Sherratt 2025, which invites independent verification)
+>    found that family's published central claim unsupported by its own artifact; a
+>    family-level scan over **66 base pairs × 4 metrics** on the first 100,000 nontrivial
+>    zeros then found **no metric replicates on held-out zeros** — two of four flip sign out
+>    of sample. A helix with logarithmic pitch warp and a torus drift between logarithmic
+>    encodings are the same kind of object, so: **the logarithmic-pitch structure may be
+>    real — it is; the multi-start fit and the warp beat their null — while carrying no
+>    information about where the ζ zeros are.** The boundedness bound is untouched by this.
+>    See `EVIDENCE_HIERARCHY.md` §10h and §10i, the audit receipt at
+>    `FrontierAudits/ZetaZeroSieve/`, and the direction proposal at
+>    `docs/phase10_2026_12_30_frontier_steer_and_direction.md` — which proposes asking the
+>    log-warped pitch to predict **spacing** rather than location, an experiment that
+>    terminates either way.
 >
 > **Premise change (2026-11-20):** Alpöge announced a Lean-formalized proof of the Riemann
 > hypothesis (with Claude assistance), accepted by the Lean Focused Research Organization

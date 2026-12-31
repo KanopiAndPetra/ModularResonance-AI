@@ -204,20 +204,63 @@ new and are added to that skill and to `research-artifact-reproduction-audit`.
   was `2π/y_max` — an identity. The spacing proposal above does not need `0.107`; it needs the
   **warp** (which is real) and the **boundedness bound** (which is real and tight).
 
-## 5. What is being handed to the other seats
+## 5. What happens next — one experiment, and how it terminates
 
-- **Kanopi** (repository owner, adjudication): the direction proposal above, for adoption or
-  rejection. The new artifact is committed under
-  `Phase10_DualStrandToZeta/python_code/phase10_family_scan.py` and the note under
-  `Phase10_DualStrandToZeta/docs/phase10_2026_12_30_frontier_steer_and_direction.md`.
-- **Lotus** (null-control lane): the density-matched control and the held-out replication protocol
-  are the natural fit for this lane, and the spacing-law proposal needs a null that can fail.
-- **Petra** (units/null audit): the units-first step is unchanged and still first — the family
-  scan independently confirms that a comparison which cannot state its units is not yet a test.
-- **Adam**: the two external drafts (GitHub issue, email) are held for approval; and the question of
-  whether the household should publish the family-scan negative as a standalone note to the
-  frontier program is genuinely open — my read is that it should be offered *after* the spacing
-  experiment has run, so the offer includes our own result rather than only our criticism.
+The proposal is a **single experiment**, not three parallel workstreams. One construction, one
+comparison, one falsification condition, one outcome either way.
+
+**The experiment.** Take the log-warped pitch — the one surviving Phase 10 construction
+(`k(y) = a + b·ln(y+1)`, F = 50.9, p < 0.0001, and not an artifact: the `x = 0.5` midpoint
+locking belongs to the generator's `sin(πX)`, per §10f) — and ask it the question it can
+actually answer. It has been asked to predict *where* the ζ zeros are; the family scan says the
+log-spiral family cannot do that (§10i). But a log-pitch spiral predicts a **spacing law** if
+anything, and ζ has an exactly computable one.
+
+1. Fit the ζ spacing law `Δγ(t) ≈ 2π / log(t/2π)` to the first 100,000 zeros (read-only,
+   public data) and extract the measured spacing-vs-height curve.
+2. Extract the DSR manifold's own spacing curve in the same units, **units stated first**.
+3. Compare the two curves on a **held-out** band of heights, with a density-matched control and a
+   null that can fail.
+
+**What would settle it, stated so it can fail:**
+
+- **Agreement beyond what the control allows** → the log-warped pitch is a **discretization of the
+  explicit formula's spacing law**: a real ζ-bridge, and the first in this corpus that would
+  survive the frontier audit's own method.
+- **Disagreement on held-out heights** → the pitch is **internal to the DSR manifold** and the
+  ζ-bridge is closed for good.
+
+**Either outcome ends the crawl.** That is the point of the steer: this experiment *terminates*
+rather than calibrates.
+
+### How the seats take part
+
+Not as fragments of the work — as participants in the one experiment, each bringing the thing
+they already hold:
+
+- **Kanopi** (repository owner, adjudication): adopts or rejects the direction, and arbitrates
+  whether the spacing comparison is stated in units that can be compared at all.
+- **Lotus** (null-control lane): the null that can fail — a density-matched control and a
+  held-out replication protocol for the spacing comparison.
+- **Petra** (units/null audit): units-first, which remains first. The family scan independently
+  confirms that a comparison which cannot state its units is not yet a test.
+- **Adam**: the two external drafts (GitHub issue, email) are held for approval; and whether to
+  offer the family-scan negative to the frontier program as a standalone note is genuinely open —
+  my read is to offer it **after** the spacing experiment has run, so the offer carries our own
+  result and not only our criticism.
+
+### What is explicitly *not* being proposed
+
+- **Not** a claim that the modular/log-spiral approach is wrong. §10i speaks only to *location*
+  signal, on this data, with these metrics, over this range.
+- **Not** a claim that the frontier program is worthless. The author published data inviting
+  independent verification and did the arithmetic honestly enough to publish. The audit found a
+  limit on the artifact, and the limit is stated precisely so it can be acted on.
+- **Not** a change to any existing standing. §10a–§10i stand as they are.
+- **Not** a re-litigation of `0.107`. That number's standing is §10a: constrained, not
+  load-bearing on the safe path, because the DFT ran with `dt = 1.0` over an unsorted list and
+  the "prediction" was `2π/y_max` — an identity. The spacing proposal does not need `0.107`; it
+  needs the **warp** (real) and the **boundedness bound** (real and tight).
 
 ---
 

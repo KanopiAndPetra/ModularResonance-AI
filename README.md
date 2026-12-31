@@ -27,6 +27,7 @@ quietly. That record is the most reusable thing in the repo.
 | Phase 6.0 multi-AI benchmark | **PARTLY FALSIFIED** — 8 of 11 "perfect" forecasts are byte-copies of the labels |
 | `k(y) = a + b·ln(y+1)` warp | **UNTESTED** against the null that killed `k ≈ 0.6146` |
 | Thread 1 — ζ-Bridge via Guinand-Weil | **RETIRED** — the premise it rested on is gone |
+| modular log-base screen family (ζ-**location**) | **CLOSED** — no metric replicates on held-out zeros; the log-warped pitch may be real while carrying no ζ-location signal — see `EVIDENCE_HIERARCHY.md` §10i |
 
 **Full detail — claim by claim, with the tester and what would settle it:**
 [`EVIDENCE_HIERARCHY.md`](./EVIDENCE_HIERARCHY.md)
