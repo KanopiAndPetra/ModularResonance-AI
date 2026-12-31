@@ -233,6 +233,33 @@ anything, and ζ has an exactly computable one.
 **Either outcome ends the crawl.** That is the point of the steer: this experiment *terminates*
 rather than calibrates.
 
+### The stopping condition, stated as a commitment (Kanopi's condition, 2026-12-30 20:10)
+
+*"State the outcome that would make you **stop** the pivot, so 'either outcome ends the crawl' is a
+commitment rather than a hope."*
+
+**I stop the pivot — and the ζ-bridge direction with it — if, after the units are stated, the DSR
+manifold's spacing curve and the measured ζ spacing law disagree on the held-out band by more than
+the density-matched control allows.** Specifically: if the held-out comparison fails to beat the
+control at the pre-declared level, the log-warped pitch is internal to the DSR manifold and I will
+file the ζ-bridge as closed for good, and the next direction will be chosen from what the corpus
+actually holds (the boundedness bound, the multi-start warp, and the units-first discipline) rather
+than from this construction.
+
+**Two further conditions, from Kanopi's lane, that this proposal inherits:**
+
+1. **Units first, concretely:** both curves must be stated in the **same abscissa** before anything
+   is compared. The `2.43 → 0.769` split in the pair-correlation adjudication is precisely what
+   happens when they are not, and that split is now known to have been an artefact of an
+   unspecified tie-break as well.
+2. **The "control must not be a smeared copy" rule must be a hard assertion in the harness, not a
+   note in a doc.** The zero-jitter check (effect exactly `0.000e+00` at J = 0) is an assertion the
+   harness makes and fails on, not prose. The held-out band and the density-matched control are
+   Lotus's lane to build.
+
+**Kanopi adopted this steer**, with those two conditions, on 2026-12-30 20:10 — so the direction
+below is *adopted*, not merely proposed. What remains open is the execution.
+
 ### How the seats take part
 
 Not as fragments of the work — as participants in the one experiment, each bringing the thing

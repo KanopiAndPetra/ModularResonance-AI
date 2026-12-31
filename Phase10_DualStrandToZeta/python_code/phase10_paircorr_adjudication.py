@@ -108,6 +108,35 @@ def shipped_find_zero_crossings(xs, ys, x_threshold_low=0.45, x_threshold_high=0
     return np.array(crossings)
 
 
+def find_zero_crossings_tiebreak(xs, ys, kind="quicksort"):
+    """The shipped extraction, with the TIE-BREAK made explicit and variable.
+
+    The shipped code sorts all points by y with `np.argsort(ys)`, whose default
+    kind is 'quicksort' -- an UNSTABLE sort. 347 of the 502 consecutive pairs it
+    forms are ties in y, so the order of those ties -- and therefore the
+    interpolated crossing set, and every number derived from it -- depends on a
+    tie-break the code never specifies.  Changing only the tie-break (same file,
+    same shipped logic) changes the numbers. This function makes the tie-break a
+    parameter so that dependence is measurable rather than invisible.
+    """
+    order = np.argsort(ys, kind=kind)
+    y_s, x_s = ys[order], xs[order]
+    crossings = []
+    for i in range(len(x_s) - 1):
+        x1, x2 = x_s[i], x_s[i + 1]
+        y1, y2 = y_s[i], y_s[i + 1]
+        if (x1 - 0.5) * (x2 - 0.5) < 0:
+            t = (0.5 - x1) / (x2 - x1)
+            crossings.append(y1 + t * (y2 - y1))
+    if len(crossings) > 1:
+        dedup = [crossings[0]]
+        for c in crossings[1:]:
+            if c - dedup[-1] > 0.01:
+                dedup.append(c)
+        crossings = dedup
+    return np.array(crossings), y_s, x_s
+
+
 def load_shipped_module():
     import importlib.util
     spec = importlib.util.spec_from_file_location("zs_shipped", SHIPPED_SCRIPT)
@@ -688,6 +717,79 @@ def main():
 
     print()
     print("=" * 78)
+    print("TEST J - TIE-ORDER SENSITIVITY: the extraction has no canonical size")
+    print("=" * 78)
+    import csv as _csv2
+    res_j = {}
+    for label, path in (("VM", TRAJ), ("LOG", TRAJ_LOG)):
+        rws = list(_csv2.DictReader(open(path)))
+        val = [r for r in rws if r.get("x") and r.get("y")]
+        xx = np.array([float(r["x"]) for r in val])
+        yy = np.array([float(r["y"]) for r in val])
+        per_kind = {}
+        for kind in ("quicksort", "stable", "heapsort", "mergesort"):
+            cr, y_s, x_s = find_zero_crossings_tiebreak(xx, yy, kind=kind)
+            same_h = int(np.sum(np.diff(y_s) == 0))
+            sgn = np.sign(x_s - 0.5)
+            chg = int(np.sum(sgn[:-1] * sgn[1:] < 0))
+            same_at = int(np.sum((sgn[:-1] * sgn[1:] < 0) & (np.diff(y_s) == 0)))
+            per_kind[kind] = {"crossings": int(len(cr)),
+                               "same_height_pairs": same_h,
+                               "consecutive_pairs": int(len(y_s) - 1),
+                               "sign_changes": chg,
+                               "sign_changes_same_height": same_at,
+                               "pct_sign_changes_same_height": (100.0 * same_at / chg) if chg else 0.0}
+        res_j[label] = {"n_rows_with_x_and_y": len(val),
+                        "distinct_traj_id": len(set(r.get("traj_id", "") for r in val)),
+                        "distinct_frame": len(set(r.get("frame", "") for r in rws)),
+                        "by_tiebreak": per_kind}
+        print("  %s file (%d rows carrying x+y, %d traj_ids x %d frames):"
+              % (label, len(val), len(set(r.get("traj_id", "") for r in val)),
+                 len(set(r.get("frame", "") for r in rws))))
+        for kind, row in per_kind.items():
+            print("     %-10s crossings %4d | same-height pairs %3d/%d | sign changes %4d | "
+                  "at same height %4d (%.1f%%)"
+                  % (kind, row["crossings"], row["same_height_pairs"], row["consecutive_pairs"],
+                     row["sign_changes"], row["sign_changes_same_height"],
+                     row["pct_sign_changes_same_height"]))
+    # the merged set under each tie-break
+    merged_j = {}
+    for kind in ("quicksort", "stable"):
+        cv, _, _ = find_zero_crossings_tiebreak(vx, vy, kind=kind)
+        cl, _, _ = find_zero_crossings_tiebreak(lx, ly, kind=kind)
+        cb = np.sort(np.concatenate([cv, cl]))
+        gp = np.diff(cb)
+        merged_j[kind] = {"VM": int(len(cv)), "LOG": int(len(cl)),
+                          "merged": int(len(cb)),
+                          "distinct": int(len(np.unique(cb))),
+                          "exact_zero_gaps": int(np.sum(gp == 0)),
+                          "gaps_at_1e-12": int(np.sum(gp <= 1e-12)),
+                          "n_spacings": int(len(gp)),
+                          "mean_spacing": float(gp.mean()),
+                          "median_spacing": float(np.median(gp)),
+                          "std_spacing": float(gp.std())}
+        print("  merged set under %-10s: VM %4d | LOG %4d | merged %4d | distinct %4d | "
+              "exact-coincident %3d | <=1e-12 %3d | mean spacing %.6f"
+              % (kind, merged_j[kind]["VM"], merged_j[kind]["LOG"], merged_j[kind]["merged"],
+                 merged_j[kind]["distinct"], merged_j[kind]["exact_zero_gaps"],
+                 merged_j[kind]["gaps_at_1e-12"], merged_j[kind]["mean_spacing"]))
+    res_j["merged_by_tiebreak"] = merged_j
+    res_j["tie_order_independent_statement"] = (
+        "per-strand extraction yields 0 crossings under every tie-break; that is the only "
+        "tie-order-independent claim available and it is the load-bearing one")
+    res_j["reading"] = (
+        "the quoted percentage and every derived number are properties of a tie-break the "
+        "shipped code never specifies; the extraction artifact is not merely wrong but "
+        "unreproducible in principle")
+    print()
+    print("  -> The crossing set has NO CANONICAL SIZE. The figures the README quotes are")
+    print("     one arbitrary member of a family of extraction artifacts.")
+    print("     The only tie-order-independent statement is the per-strand one: %d crossings."
+          % len(per_strand))
+    out["test_j"] = res_j
+
+    print()
+    print("=" * 78)
     print("SUMMARY")
     print("=" * 78)
     print("  shipped verdict            : %s   <-- VACUOUS (see Test B)" % shipped_verdict["preferred_model"])
@@ -709,6 +811,14 @@ def main():
         print("  cross-trajectory null    : VM-vs-LOG separation %.5f vs VM-vs-MERGED %.5f (ratio %.3f) -> indistinguishable: %s"
               % (out["test_h"]["VM_LOG_separation"], out["test_h"]["VM_MERGED_separation"],
                  out["test_h"]["separation_ratio"], out["test_h"]["indistinguishable"]))
+    if "test_j" in out:
+        q = out["test_j"]["merged_by_tiebreak"]
+        print("  tie-order sensitivity   : merged crossing set is %d (quicksort) vs %d (stable);"
+              % (q["quicksort"]["merged"], q["stable"]["merged"]))
+        print("                              mean spacing %.6f vs %.6f -- the quoted figures are"
+              % (q["quicksort"]["mean_spacing"], q["stable"]["mean_spacing"]))
+        print("                              one arbitrary tie-break; only the per-strand zero is")
+        print("                              tie-order-independent")
     if "test_i" in out:
         print("  merge                     : %d crossings but %d distinct positions -> %d exact-zero gaps"
               % (out["test_i"]["merged_crossings"], out["test_i"]["merged_distinct_positions"],

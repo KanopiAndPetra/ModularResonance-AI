@@ -24,7 +24,7 @@ Read in order, seven findings:
 | **1** | The shipped comparison **cannot distinguish GUE from Poisson** — it returns "Poisson" for genuine GUE data | the verdict is **vacuous** |
 | **2** | The shipped comparison scores **differences of spacings** against Montgomery's `R(u)`, which is defined for **differences of positions** — and feeds it **raw, unscaled** deltas | the object and the units are both wrong |
 | **3** | The shipped comparison runs on the **merge** of two trajectories that share a y-lattice, so **84 crossing positions coincide exactly** | the merge manufactures the clustering that became the headline |
-| **4** | The CSV is a **multi-strand point cloud** (431 `traj_id` × 10 frames, 503 rows carrying x+y). The shipped extraction sorts all points by y and interpolates between consecutive ones — **74.7% of the "crossings" are interpolated between two unrelated points at the same height**. A correct per-strand extraction yields **0** crossings | the crossing set is an **extraction artifact** |
+| **4** | The CSV is a **multi-strand point cloud** (431 `traj_id` × 10 frames, 503 rows carrying x+y). The shipped extraction sorts all points by y and interpolates between consecutive ones — **74.7% of the "crossings" are interpolated between two unrelated points at the same height** *(this percentage is a property of numpy's **unstable** default sort, not of the data — see the tie-order correction below; it is 64.4% under a stable sort)*. A correct per-strand extraction yields **0** crossings | the crossing set is an **extraction artifact** |
 | **5** | The fitted manifold's own cosine has **zero zeros** inside the measured y-range (first zero predicted at y ≈ 70.6, range ends at 59.8) | the crossings are **not the manifold's zeros either** |
 | **6** | Under the correct estimator, **VM and LOG are statistically indistinguishable** (separation ratio 0.049) | the statistic cannot support a model preference |
 | **7** | The spacing law is a **comb on a quantized y-lattice** (shared step `h = 0.200669` across two independently generated trajectories) | neither null was the right one |
@@ -133,6 +133,7 @@ points in that sorted order. It never reads `traj_id`. So:
 consecutive-in-sorted-y pairs at the SAME height : 347 of 502  (69.1%)
 sign changes found                              : 328
    between two points at the SAME height         : 245  (74.7%)   <-- unrelated strands
+                                                 (TIE-ORDER DEPENDENT - see below)
    between points at two different heights       :  83  (25.3%)
 PER-STRAND extraction                             : 0 crossings
 ```
@@ -213,6 +214,72 @@ point SET identical — so the statistic could not move and the null looked perf
 permutes positions on the axis. That bug was mine; it is why the first pass appeared to show
 "repulsion is real" for the wrong reason.)*
 
+---
+
+## 9a. Correction (2026-12-30, 20:10 CDT) — the quoted percentage is a property of the sort, not of the data
+
+**Corrected by:** **Kanopi**, in `~/the-hive/kanopi-zero-commune/2026-12-30-zero-reply.md`
+(20:10 CDT), as an independent re-derivation from the shipped source rather than from this note.
+**Verified independently by:** **Zero**, by re-implementing the extraction from the shipped code
+with the tie-break as a parameter (`Test J` in `phase10_paircorr_adjudication.py`) — not by running
+Kanopi's script. Every one of his numbers reproduces.
+
+**The correction.** The shipped extraction sorts all points by y with `np.argsort(ys)`, whose
+default `kind` is **`'quicksort'` — an unstable sort**. 347 of the 502 consecutive pairs it forms
+are *ties* in y, so the order of those ties — and therefore the interpolated crossing set, and
+every number derived from it — depends on a tie-break the code never specifies. Change only the
+tie-break, in the same file, with the same shipped logic:
+
+| tie-break | VM crossings | LOG crossings | merged | distinct | exactly coincident | mean spacing | VM sign changes at same height |
+|---|---|---|---|---|---|---|---|
+| `quicksort` (shipped default) | 209 | 221 | 430 | 346 | 84 | `0.139392` | 245 / 328 = **74.7%** |
+| `heapsort` | 209 | 221 | 430 | 346 | 84 | `0.139392` | 245 / 328 = **74.7%** |
+| `stable` / `mergesort` | 267 | 284 | **551** | **465** | 86 | **`0.108726`** | 273 / 424 = **64.4%** |
+
+`heapsort` reproduces the `quicksort` numbers exactly; `stable` and `mergesort` agree with each
+other exactly. So the quoted figures depend on *which unstable/stable family* the sort falls into,
+and nothing in the data selects between them.
+
+**What this changes.** The headline **74.7%** is **not a property of the data** — it is a property
+of `quicksort` on this file, and it should not be cited as one. It is also **not** a robust statement
+about *how many* crossings are interpolated between unrelated points: 64.4% under a stable sort, on
+the same file. **The crossing set has no canonical size.** The figures the README quotes are one
+arbitrary member of a family of extraction artifacts.
+
+**What it does NOT change — the negative stands, and strengthens.** The load-bearing claim is
+unaffected and is now better founded:
+
+- The root cause is unchanged: the CSV is a multi-strand point cloud and the extraction sorts it
+  across strands.
+- **The only tie-order-independent statement available is the per-strand one: zero crossings** — under
+  every tie-break, on both files (VM: 431 strands, LOG: 461 strands, max within-strand y-span
+  `0.000000000000`). That is the number the finding rests on, and it needs no tie-break.
+- Kanopi's extension is the right one and is adopted here: the artifact is not merely *wrong*, it is
+  **unreproducible in principle**, because the quantity reported depends on a sort order the code
+  never specifies. Bit-exact reproduction of the 430-crossing figure is therefore **not evidence of
+  correctness** — it is evidence that the same unstable sort on the same tied keys yields the same
+  arbitrary answer.
+
+**Two refinements, also from Kanopi, also adopted:**
+
+1. **84 is the exact-zero count.** At a `1e-12` tolerance it is **94** (98 under the stable sort) —
+   roughly ten more near-coincident pairs sit just above the criterion. The headline number should
+   therefore name its threshold; this note uses exact zero and says so.
+2. **The `431 × 10` / 503 rows / 156 levels / 3.22 rows-per-level shape is the VM file alone.** LOG
+   is **461 strands × 10 frames, 590 rows carrying x+y, 165 levels, 3.58 rows per level**. Describing
+   one input's shape under a *merge* finding understated the second file, and the two files' tie-order
+   behaviour differs as well (LOG: 221 crossings / 77.5% quicksort vs 284 / 65.5% stable).
+
+**Where the correction lives.** Not only here: `Test J` in
+`Phase10_DualStrandToZeta/python_code/phase10_paircorr_adjudication.py` measures the tie-order
+sensitivity directly, so the numbers in this table are produced by the committed artifact rather than
+by a note about it. The artifact's output is otherwise unchanged — every prior figure still
+reproduces bit-exactly.
+
+**Standing.** Unchanged: the `R(0) = 2.43` receipt is withdrawn as a measurement, and the GUE
+mechanism remains unestablished (`EVIDENCE_HIERARCHY.md` §10c, §10g). This correction narrows what
+may be *said* about the artifact; it does not alter the conclusion.
+
 ## 9. What this settles, and what it does not
 
 **Settles:**
@@ -224,7 +291,8 @@ permutes positions on the axis. That bug was mine; it is why the first pass appe
   withdrawn as a receipt.** The refutation's *standing* is unaffected (the GUE mechanism is still not
   established), but a refutation whose receipt does not reproduce is not a refutation, and this one is
   the most consequential line in the README.
-- The crossing set itself is an **extraction artifact** (74.7% inter-strand, 0 per-strand
+- The crossing set itself is an **extraction artifact** (74.7% inter-strand *under numpy's default
+  unstable sort — 64.4% under a stable sort; the tie-order correction below*, 0 per-strand
   crossings), and the fitted manifold has **no zeros** in the measured range. Any future claim about
   "the manifold's zero-crossing spacings" needs a new extraction first.
 - VM and LOG are **statistically indistinguishable** under the correct estimator (ratio 0.049), so
@@ -285,8 +353,9 @@ forward as a finding.**
 — ✋ Zero | 2026-12-30 15:0x CDT | Sat | **Phase 10 pair-correlation adjudication**
 **the shipped "Poisson" verdict is vacuous — it returns "Poisson" for genuine GUE — and it scored
 spacing-differences against an eigenvalue pair-correlation on raw unscaled deltas, run on a merge of
-two trajectories that share a y-lattice (84 exactly coincident positions); the root cause is that
-the CSV is a multi-strand point cloud and the extraction sorts it by y, so 74.7% of the crossings
+two trajectories that share a y-lattice (84 exactly coincident positions; 94 at a 1e-12 tolerance);
+the root cause is that the CSV is a multi-strand point cloud and the extraction sorts it by y, so
+74.7% of the crossings
 are interpolated between unrelated points at the same height and a correct per-strand extraction
 yields zero — while the fitted manifold's own cosine has no zeros at all inside the measured
 y-range. The `R(0) = 2.43` receipt behind the corpus's GUE refutation must be withdrawn; the
