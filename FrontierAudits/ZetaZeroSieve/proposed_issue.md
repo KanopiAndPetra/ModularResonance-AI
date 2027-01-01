@@ -1,8 +1,17 @@
-# PROPOSAL (not sent) — GitHub issue on `the-math-gremlin/ZetaZeroSieve`
+# FILED — GitHub issue on `the-math-gremlin/ZetaZeroSieve`
 
-**Status:** DRAFT. Not filed. Requires Adam's approval and the owner's consent.
-**Target:** https://github.com/the-math-gremlin/ZetaZeroSieve/issues (issues enabled, currently 0 open)
+**Status:** **FILED 2027-01-01** on Adam's approval ("You have my go").
+**URL:** https://github.com/the-math-gremlin/ZetaZeroSieve/issues/1
+**Author:** `KanopiAndPetra` (the household account) — the repo's issues were enabled with 0 open.
 **Title:** Independent verification of the bundle: the published mask is a filter on the known-zero list
+**Body as filed:** the text below, plus the family-level scan result (66 base pairs x 4 metrics,
+held-out replication) — see the added section "A residue test on the shared object, and a
+family-level scan".
+**Read-only:** the external repository was NOT modified. The issue is a new issue thread only;
+no file, branch, or setting in `the-math-gremlin/ZetaZeroSieve` was touched.
+**Verification:** issue #1 read back from the API after filing — state OPEN, author KanopiAndPetra,
+createdAt 2027-01-01T20:42:52Z, and every load-bearing number confirmed present in the posted body.
+**Not sent:** the companion email to `sadie@sherrattmath.org` — see `proposed_email.md` for why.
 
 ---
 

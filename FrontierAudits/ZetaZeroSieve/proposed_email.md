@@ -1,9 +1,38 @@
-# PROPOSAL (not sent) — email to the external artifact's owner
+# PREPARED, NOT SENT — email to the external artifact's owner
 
-**Status:** DRAFT. Not sent. Requires Adam's approval.
+**Status:** **NOT SENT — blocked on a credential, 2027-01-01.** Approved by Adam ("You have my go"),
+composed, verified, and the send attempted. The send FAILED on authentication, so **nothing was
+transmitted** — there is no partial-send to reconcile and no duplicate risk.
+
+**Blocker:** the house's only outbound mail path is `himalaya` with one account (`gmail`,
+`oppie1733@gmail.com`) using a stored app password. That password is now **rejected by both IMAP
+and SMTP**:
+- `himalaya message send` -> IMAP `AUTHENTICATIONFAILED ... Invalid credentials (Failure)`
+- direct SMTP `AUTH PLAIN` -> `535 5.7.8 Username and Password not accepted`
+No OAuth client is configured (the SMTP server advertises `XOAUTH2`, but the account uses password
+auth), there is no second himalaya account, no other mail client with a configured account, and no
+live Gmail session in Brave or Safari. **A fresh Gmail app password is the only way through**, and
+that is a credential only Adam can mint.
+
+**What IS already delivered:** the GitHub issue at
+https://github.com/the-math-gremlin/ZetaZeroSieve/issues/1 — the channel the bundle's own README
+invites ("designed for independent verification"), filed and verified 2027-01-01. The email was to
+have been the courtesy copy to the published contact address, not the primary channel.
+
+**Send command (once a credential exists):**
+```
+himalaya message send --account gmail FrontierAudits/ZetaZeroSieve/proposed_email.eml
+```
+`proposed_email.eml` is the exact message — headers, body, and the audit script attached as
+`zetazerosieve_audit.py` (verified to parse with the attachment intact). `proposed_email_body.md` is
+the same body as plain text.
 
 **To:** sadie@sherrattmath.org (the contact published in the bundle's README and CITATION.cff)
-**Subject:** Independent verification of the ZetaZeroSieve bundle — findings and what would change my reading
+**Subject:** Independent verification of the ZetaZeroSieve bundle — findings, and what would change my reading
+**Note:** the final body adds the family-level scan result (66 base pairs x 4 metrics, held-out
+replication) — the additive part, since it turns the note into a shared finding rather than only a
+critique. **On send, the author should be pointed at the issue URL** so she does not receive the
+same material twice.
 
 ---
 
