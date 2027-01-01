@@ -77,6 +77,8 @@ the same order-statistic.
 Usage:  python3 phase10_family_scan.py [--zeros PATH] [--perm N]
 """
 import argparse
+import os
+import urllib.request
 
 import numpy as np
 
@@ -87,7 +89,32 @@ ALL_BASES = INT_BASES + IRR_BASES
 N_PERM = 2000
 JITTER = 0.015
 SEED = 20261230
-DEFAULT_ZEROS = "/tmp/zetasieve/ZetaZeroSieve-Bundle/Data/zeta_zeros.npy"
+# The first 100,000 nontrivial zeros are PUBLIC DATA and are not tracked in this
+# repository. They are fetched from the ZetaZeroSieve verification bundle (Sherratt
+# 2025, Zenodo 15428317), whose README states the bundle exists "for independent
+# verification" -- the same bundle this audit reads.
+#
+# PORTABILITY (corrected 2027-01-01): an earlier version of this script defaulted to
+# a hardcoded absolute path under /tmp, so "fresh copy, exits 0" was true only on a
+# machine that already had that directory populated, and the zeros data is not
+# tracked in the repo. The default is now derived from __file__ and the data is
+# fetched if absent, so a clean checkout runs anywhere with network access.
+BUNDLE_RAW = "https://raw.githubusercontent.com/the-math-gremlin/ZetaZeroSieve/main/ZetaZeroSieve-Bundle"
+CACHE_DIR = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                                             "..", "..", "..", "FrontierAudits",
+                                             "ZetaZeroSieve", "bundle_cache"))
+DEFAULT_ZEROS = os.path.join(CACHE_DIR, "zeta_zeros.npy")
+ZERO_URL = BUNDLE_RAW + "/Data/zeta_zeros.npy"
+
+
+def ensure_zeros(path):
+    """Fetch the public zero list if it is not already on disk. Returns the path."""
+    if os.path.exists(path):
+        return path
+    os.makedirs(os.path.dirname(os.path.abspath(path)), exist_ok=True)
+    print("fetching the public zero list (first 100,000 nontrivial zeta zeros)...")
+    urllib.request.urlretrieve(ZERO_URL, path)
+    return path
 
 
 def load_zeros(path):
@@ -162,7 +189,7 @@ def main():
     ap.add_argument("--perm", type=int, default=N_PERM)
     a = ap.parse_args()
 
-    z = load_zeros(a.zeros)
+    z = load_zeros(ensure_zeros(a.zeros))
     pairs = base_pairs()
     n = len(z)
     half = n // 2
@@ -272,6 +299,9 @@ def main():
     print("=" * 78)
     print("COVERAGE AND LIMITS")
     print("=" * 78)
+    print("  DATA: first 100,000 nontrivial zeta zeros, fetched from the public")
+    print("        ZetaZeroSieve verification bundle (Sherratt 2025) if not on disk;")
+    print("        pass --zeros PATH to use a local copy.")
     print("  COVERS: log-base drift screens; 4 metrics; first 100,000 nontrivial zeros")
     print("          (t <= 74920.83); 66 base pairs; density-matched controls; null")
     print("          calibrated so the control's smear cancels; select-on-A/test-on-B.")
